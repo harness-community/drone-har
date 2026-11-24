@@ -29,11 +29,7 @@ const (
 	// cliPathEnv points the plugin at a specific harness-har binary and skips
 	// version resolution entirely. Intended as an escape hatch for air-gapped
 	// and self-managed installations that provision the CLI themselves.
-	cliPathEnv = "PLUGIN_HARNESS_HAR_PATH"
-
-	// legacyHCPathEnv pointed at the retired hc binary. It is only read to warn
-	// that it no longer has any effect.
-	legacyHCPathEnv = "PLUGIN_HC_PATH"
+	cliPathEnv = "PLUGIN_HARNESS_HAR_CLI_PATH"
 
 	// cliReleaseURLTemplate is the harness-har release archive location.
 	cliReleaseURLTemplate = "https://github.com/harness/cli/releases/download/har/v%s/%s"
@@ -89,11 +85,6 @@ func resetHarnessBinCache() {
 }
 
 func resolveHarnessBin() (string, error) {
-	if os.Getenv(legacyHCPathEnv) != "" && os.Getenv(cliPathEnv) == "" {
-		logrus.Warnf("%s is set but no longer used: the plugin now runs harness-har; set %s instead",
-			legacyHCPathEnv, cliPathEnv)
-	}
-
 	// An explicit override is honoured as-is; the operator has stated intent.
 	// We still report the version so step logs show what actually ran.
 	if override := strings.TrimSpace(os.Getenv(cliPathEnv)); override != "" {

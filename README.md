@@ -269,7 +269,7 @@ Deletes an artifact from the registry.
 ## Requirements
 
 - Nothing to install: the plugin binary embeds the `harness-har` version pinned in `HC_VERSION`
-  (set `PLUGIN_HARNESS_HAR_PATH` to use a different binary)
+  (set `PLUGIN_HARNESS_HAR_CLI_PATH` to use a different binary)
 - Valid Harness authentication token: the pipeline's build token, a PAT, an SAT or a scoped token (`st.`)
 - `org` and `project`, which inside a pipeline default to the pipeline's own
 - Access to the target Harness Artifact Registry
